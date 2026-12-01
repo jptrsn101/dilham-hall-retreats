@@ -1568,3 +1568,16 @@ body:has(.consent) .book-fab { display: none; }   /* back once the cookie choice
   .fyr__stats dt { font-size: 1.2rem; }
   .fyr__stats dd { font-size: .78rem; }
 }
+
+/* SEO kicker (Dec 2026): the search phrase sits inside the H1 as a small line above the display headline */
+.h1-kicker {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
