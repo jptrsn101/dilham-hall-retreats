@@ -1155,8 +1155,12 @@ table.avail thead th b { display:block; font-size:.78rem; color:var(--sage-deep)
 
 /* ---- 360 tour start facade (blurred still + start button) ---- */
 .tour-start { position:relative; overflow:hidden; border-radius:var(--radius-lg); box-shadow:var(--shadow); background:var(--forest); aspect-ratio:4/3; max-height:min(80vh, 640px); }
-.tour-start.is-live { aspect-ratio:9/16; }
-@media (min-width: 768px) { .tour-start { aspect-ratio:16/9; max-height:none; } }
+/* Live tour frame: portrait on phones (never taller than the screen), 4:3 on tablets, widescreen
+   on laptops. The portrait ratio used to apply at every width, which squeezed the tour into a
+   300px strip on laptops and made it taller than the screen on iPad (fixed Dec 2026). */
+.tour-start.is-live { aspect-ratio:9/16; max-height:min(78svh, 46rem); }
+@media (min-width: 768px) { .tour-start, .tour-start.is-live { aspect-ratio:4/3; max-height:min(75svh, 48rem); } }
+@media (min-width: 1025px) { .tour-start, .tour-start.is-live { aspect-ratio:16/9; } }
 .tour-start__bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(7px) brightness(.72); transform:scale(1.06); }
 .tour-start__inner { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.1rem; text-align:center; padding:1.5rem; }
 .tour-start__label { color:#fff; font-family:var(--font-display); letter-spacing: var(--tracking-display); font-size:clamp(1.4rem, 2.6vw, 1.9rem); font-weight: var(--weight-display); text-shadow:0 2px 18px rgba(6,46,40,.5); }
