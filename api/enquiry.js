@@ -62,17 +62,21 @@ export async function POST(req) {
   const email = get(/^e-?mail/i);
   if (!name || !isEmail(email)) return reply(req, 400, { ok: false, error: 'missing name or email' });
 
-  // spam signs: flagged in the subject, never dropped, so a real enquiry can't vanish
-  const t = Number(form.get('_t'));
-  const quick = t > 0 && Date.now() - t < 3000;
-  const links = (rows.map(([, v]) => v).join(' ').match(/https?:\/\/|www\./gi) || []).length;
-  const suspect = quick || links >= 3;
+  // spam score (Dec 2026, after a run of bot enquiries). 1 to 2 points: emailed, flagged
+  // "[Possible spam]". 3 or more: not emailed, but still saved in Fika HQ, so nothing is lost.
+  const { score, reasons } = spamScore(form, rows, name, email);
+  const suspect = score >= 1;
+  const blocked = score >= SPAM_BLOCK;
 
   const page = clip(form.get('_page'), 200);
-  console.log('enquiry', JSON.stringify({ site: CONFIG.site, page, suspect, fields: rows }));
+  console.log('enquiry', JSON.stringify({ site: CONFIG.site, page, score, reasons, fields: rows }));
 
   const kind = clip(form.get('_subject'), 120) || CONFIG.subject;
-  const subject = `${suspect ? '[Possible spam] ' : ''}${kind} · ${name}`;
+  const subject = `${blocked ? '[Spam, not emailed] ' : suspect ? '[Possible spam] ' : ''}${kind} · ${name}`;
+  if (blocked) {
+    await store({ site: CONFIG.site, page, name, email, subject, fields: [...rows, ['Spam signs', reasons.join(', ')]], suspect: true, sent_to: null, email_status: 'blocked as spam', resend_id: null });
+    return reply(req, 200, { ok: true }); // the bot is told it worked, so it has no reason to try again
+  }
   if (page) rows.push(['Sent from', page]);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n\n');
   const html = `<table cellpadding="8" style="border-collapse:collapse;font:15px/1.45 -apple-system,Segoe UI,sans-serif">${rows
@@ -87,6 +91,47 @@ export async function POST(req) {
   // it counts as received if it was emailed or saved; only when both fail is the visitor told
   if (mail.status === 'sent' || stored) return reply(req, 200, { ok: true });
   return reply(req, 502, { ok: false, error: 'could not send or save' });
+}
+
+const SPAM_BLOCK = 3;
+
+// Scores the spam signs seen in the Oct to Dec 2026 bot enquiries. Each reason is listed in the log
+// and on the saved copy, so a wrongly blocked enquiry can be traced and the rule loosened.
+function spamScore(form, rows, name, email) {
+  const reasons = [];
+  let score = 0;
+  const add = (n, why) => { score += n; reasons.push(why); };
+  const all = rows.map(([, v]) => v).join(' ');
+  const message = rows.filter(([k]) => LONG.test(k)).map(([, v]) => v).join(' ');
+
+  // main.js stamps _t when the page opens; bots that post straight to this address leave it empty
+  const t = Number(form.get('_t'));
+  if (!(t > 0)) add(2, 'form sent without the page being opened');
+  else if (Date.now() - t < 4000) add(2, 'filled in under 4 seconds');
+  else if (Date.now() - t > 3 * 864e5) add(1, 'page opened over 3 days earlier');
+
+  // random strings such as "JRYkhGREjMYwBFNeAzd": many switches between capitals and small letters
+  const gibberish = (s) => (s.match(/[A-Za-z]{8,}/g) || []).some((w) => (w.match(/[a-z](?=[A-Z])|[A-Z](?=[a-z])/g) || []).length >= 5);
+  const noVowels = (s) => (s.match(/[A-Za-z]{5,}/g) || []).some((w) => !/[aeiouy]/i.test(w));
+  if (gibberish(name) || noVowels(name)) add(3, 'name is random letters');
+  if (gibberish(message)) add(3, 'message is random letters');
+
+  // stock lines the bots repeat word for word
+  if (/contact me by email\s*[-–—]\s*contact/i.test(message)) add(3, 'known bot message');
+  if (/subscribe to your (mailing|e-?mail|news)/i.test(message)) add(3, 'asks to join a mailing list');
+
+  const local = email.split('@')[0];
+  if ((local.match(/\./g) || []).length >= 3) add(1, 'email address full of dots');
+
+  const date = rows.find(([k]) => /date/i.test(k))?.[1] || '';
+  const year = Number((date.match(/\b(19|20)\d\d\b/) || [])[0]);
+  if (year && year < new Date().getFullYear()) add(2, 'event date in the past');
+
+  const links = (all.match(/https?:\/\/|www\./gi) || []).length;
+  if (links >= 3) add(3, 'three or more links');
+  else if (links) add(1, 'contains a link');
+
+  return { score, reasons };
 }
 
 // Saves the enquiry in Fika HQ (Supabase table `enquiries`, insert-only for this key), whatever
