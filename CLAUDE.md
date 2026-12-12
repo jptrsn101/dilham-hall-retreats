@@ -81,7 +81,7 @@ Target feel: **premium, modern, simple, easy to navigate**, showcasing the natur
 - **Pods (3):** Damselfly, Dragonfly, Swallowtail.
 - **Sleeps 2** (king bed). **Adults-only (no under-18s). NO dogs.**
 - **Wood-fired, chemical-free private hot tub.** Full kitchen, en-suite shower/WC, central heating, Smart TV, Wi-Fi, fire pit with grill, 1 free wood bag (extra £6).
-- Set in a 95-acre SSSI (woodland & fen). **Min 2 nights.** Extras: fire-lighting tuition £12, canoe hire, extra wood.
+- Set in a 95-acre SSSI (woodland & fen). **Min 2 nights.** Extras (office, Oct 2026): Hot Tub Ready £18 (filled, boiler loaded, matches left; arrival day only, replaces fire-lighting tuition), extra wood £6/bag, one dog £20 / two dogs £30 (Tonnage), Touch of Sparkle bubbles £19, canoe hire.
 - Positioning: romance, seclusion, nature immersion.
 
 ### 3.2 Tonnage Bridge Retreats — Luxury Waterside Glamping  ⚠️ CLARITY PRIORITY

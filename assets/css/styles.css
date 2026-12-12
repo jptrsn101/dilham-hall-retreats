@@ -78,6 +78,9 @@ h1, h2, h3, h4 {
   color: var(--forest);
   text-wrap: balance;   /* a heading that wraps splits into even lines, never one stray word */
 }
+/* body copy wraps without leaving one word alone on the last line (Impeccable polish, Dec 2026) */
+p, li, figcaption, summary, .lead { text-wrap: pretty; }
+
 .display {
   font-size: clamp(2.6rem, 6.5vw, 5.2rem);
   letter-spacing: -0.04em;
@@ -357,7 +360,7 @@ h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
     linear-gradient(115deg, #A3ABB0 0%, #E6EAEC 17%, #B6BDC1 34%, #F3F5F6 51%, #ADB4B8 68%, #DDE1E3 85%, #9EA6AB 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(0,0,0,.14);
 }
-.award-strip.award-strip--fiab .container { color: #34423d; gap: 1.2rem 1.6rem; padding-block: 1.1rem; }
+.award-strip.award-strip--fiab .container { color: var(--forest); gap: 1.2rem 1.6rem; padding-block: 1.1rem; }
 .award-strip.award-strip--fiab b { color: var(--forest); }
 /* a deeper gold and a hairline shadow keep the marks crisp against the silver */
 .award-strip--fiab .award-strip__marks img { filter: brightness(.6) saturate(1.6) drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 1px 1px rgba(40,25,0,.55)); }
@@ -433,7 +436,7 @@ h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
 }
 .cmp th, .cmp td { padding: 1.05rem 1.1rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,.14); }
 .cmp thead th { font-family: var(--font-display); letter-spacing: var(--tracking-display); font-weight: var(--weight-display); font-size: 1.15rem; color: var(--white); }
-.cmp thead th small { display:block; font-family: var(--font-body); font-weight: 700; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sand); margin-top: .3rem; }
+.cmp thead th small { display:block; font-family: var(--font-body); font-weight: 700; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sand); margin-top: .3rem; }
 .cmp tbody th { font-weight: 700; color: rgba(255,255,255,.78); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
 .cmp td { color: rgba(255,255,255,.95); font-weight: 600; }
 .cmp .y { color: #b9e6c9; }
@@ -462,7 +465,7 @@ h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
   margin-top: 1.8rem; background: var(--white); border-radius: var(--radius);
   border: 1px solid var(--border); padding: 1.4rem 1.5rem; box-shadow: var(--shadow-sm);
 }
-.pricecard h4 { font-family: var(--font-body); font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-deep); margin-bottom: .8rem; }
+.pricecard h3, .pricecard h4 { font-family: var(--font-body); font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-deep); margin-bottom: .8rem; }
 .pricerow { display:flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px dashed var(--border); font-weight: 600; }
 .pricerow:last-child { border-bottom: 0; }
 .pricerow b { font-family: var(--font-display); letter-spacing: var(--tracking-figures); font-weight: var(--weight-display); color: var(--forest); }
@@ -500,7 +503,7 @@ h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
 .page-hero::after { content:""; position:absolute; inset:0; z-index:-1; background: linear-gradient(0deg, rgba(6,46,40,.94) 0%, rgba(6,46,40,.68) 52%, rgba(6,46,40,.56) 100%); }
 .page-hero h1 { color:var(--white); max-width: 18ch; text-shadow: 0 2px 26px rgba(6,46,40,.4); }
 .page-hero .lead { color: rgba(255,255,255,.95); margin-top:1rem; text-shadow: 0 1px 14px rgba(6,46,40,.5); }
-.crumbs { font-size:.85rem; letter-spacing:.06em; color: rgba(255,255,255,.95); margin-bottom:1rem; font-weight:700; text-shadow: 0 1px 8px rgba(6,46,40,.6); }
+.crumbs { font-size:.85rem; letter-spacing:.02em; color: rgba(255,255,255,.95); margin-bottom:1rem; font-weight:700; text-shadow: 0 1px 8px rgba(6,46,40,.6); }
 .crumbs a { display:inline-block; padding:.35rem 0; }
 .crumbs a:hover { color: var(--sand); }
 
@@ -605,7 +608,7 @@ h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
 .place--feature .place__tag {
   display:inline-block; margin-bottom:.45rem;
   background:var(--sand); color:var(--forest);
-  font-size:.66rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+  font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
   padding:.22rem .55rem; border-radius:999px;
 }
 .photo-credits { margin-top:2.8rem; font-size:.78rem; color:#5d6b66; line-height:1.8; }
@@ -640,7 +643,7 @@ h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
 .cat-card::after { content:""; position:absolute; inset:0; z-index:-1; background: linear-gradient(0deg, rgba(6,46,40,.94) 8%, rgba(6,46,40,.52) 58%, rgba(6,46,40,.35) 100%); }
 .cat-card h3, .cat-card p { text-shadow: 0 1px 10px rgba(6,46,40,.45); }
 .cat-card__in { padding: 1.5rem; }
-.cat-card__tag { display:inline-block; background:rgba(251,250,247,.92); color:var(--forest); font-weight:800; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; padding:.35rem .7rem; border-radius:999px; margin-bottom:.7rem; }
+.cat-card__tag { display:inline-block; background:rgba(251,250,247,.92); color:var(--forest); font-weight:800; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; padding:.35rem .7rem; border-radius:999px; margin-bottom:.7rem; }
 .cat-card h3 { color:#fff; font-size:1.8rem; }
 .cat-card p { color:rgba(255,255,255,.9); font-size:.95rem; margin:.3rem 0 1rem; }
 .cat-card .mini-facts { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1.1rem; font-size:.8rem; }
@@ -1028,9 +1031,9 @@ body.nav-open { overflow: hidden; }
   font-family: var(--font-display); font-weight: var(--weight-display); font-size: 1.02rem; letter-spacing: .03em;
   background: var(--mist); color: var(--sage-deep);
 }
-.monogram--sage { background: var(--sage); color: var(--white); }
+.monogram--sage { background: var(--sage-deep); color: var(--white); }
 .monogram--forest { background: var(--forest); color: var(--sand); }
-.monogram--slate { background: var(--slate); color: var(--white); }
+.monogram--slate { background: var(--slate); color: var(--forest); }
 .monogram--sand { background: var(--sand); color: var(--forest); }
 
 /* Featured dark card */
@@ -1157,7 +1160,7 @@ table.avail thead th b { display:block; font-size:.78rem; color:var(--sage-deep)
 .tour-start__bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(7px) brightness(.72); transform:scale(1.06); }
 .tour-start__inner { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.1rem; text-align:center; padding:1.5rem; }
 .tour-start__label { color:#fff; font-family:var(--font-display); letter-spacing: var(--tracking-display); font-size:clamp(1.4rem, 2.6vw, 1.9rem); font-weight: var(--weight-display); text-shadow:0 2px 18px rgba(6,46,40,.5); }
-.tour-start__hint { color:rgba(255,255,255,.88); font-size:.92rem; max-width:46ch; text-shadow:0 1px 12px rgba(6,46,40,.6); }
+.tour-start__hint { color:#fff; font-size:.92rem; max-width:46ch; text-shadow:0 1px 2px rgba(6,46,40,.75), 0 1px 12px rgba(6,46,40,.6); }
 .tour-start iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
 
 /* ==========================================================================
@@ -1581,3 +1584,21 @@ body:has(.consent) .book-fab { display: none; }   /* back once the cookie choice
   text-transform: uppercase;
   text-wrap: balance;
 }
+
+/* Gallery with one big photo and three stacked beside it (canal-camping, Dec 2026) */
+@media (min-width: 761px) {
+  .gallery--stack { grid-template-columns: 2fr 1fr; grid-template-rows: repeat(3, 1fr); grid-auto-rows: auto; height: min(52svh, 30rem); }
+  .gallery--stack button { aspect-ratio: auto; height: 100%; }
+  .gallery--stack .g-main { grid-column: 1; grid-row: 1 / span 3; }
+}
+/* licence credit laid over the bottom of a photo (third-party CC photos, Dec 2026) */
+.feature__media:has(.photo-credit) { position: relative; }
+.photo-credit { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 1.6rem .9rem .6rem; font-size: .75rem; line-height: 1.4; color: rgba(255,255,255,.92); background: linear-gradient(to top, rgba(6,46,40,.7), transparent); }
+.photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Impeccable polish (Dec 2026): keep answers and small print to a readable measure */
+.faq details p, .photo-credits { max-width: 68ch; }
+.trustline--light { text-shadow: 0 1px 2px rgba(6,46,40,.7), 0 1px 12px rgba(6,46,40,.55); }
+/* menu links over a photo: a soft shadow keeps them readable on light patches of the picture */
+.site-header:not(.is-scrolled) .nav a { text-shadow: 0 1px 2px rgba(6,46,40,.55), 0 0 14px rgba(6,46,40,.35); }
+@media (max-width: 1024px) { .site-header:not(.is-scrolled) .nav a { text-shadow: none; } }
